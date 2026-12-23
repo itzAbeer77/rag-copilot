@@ -1,0 +1,37 @@
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Indexes (regenerable via `python ingest.py --rebuild`) ---
+# Never commit these. The Chroma folder only works together with its
+# chroma.sqlite3 catalog, and a stale committed index silently changes
+# eval results. Rebuild locally instead.
+chroma_storage/
+bm25_index.pkl
+*.sqlite3
+
+# --- Eval outputs (regenerable via eval.py; keep specific reports with `git add -f`) ---
+evals/reports/
+
+# --- OS / editor junk ---
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+
+# --- Docker ---
+*.log
+
+# NOTE: docs/ is intentionally NOT ignored — it's your source corpus and
+# needs to be tracked so the project is reproducible from a clean clone.

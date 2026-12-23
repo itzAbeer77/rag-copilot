@@ -1,0 +1,30 @@
+# docker-compose.yml
+#
+# Runs the Streamlit dashboard in a container. ChromaDB and BM25 are both
+# embedded/local (no separate server process), so this is a single-service
+# setup — no database container needed, unlike a typical Qdrant-based stack.
+#
+# Usage:
+#   docker compose up --build
+# Then open http://localhost:8501
+#
+# Requires a .env file at the project root with GEMINI_API_KEY set —
+# docker compose reads it automatically via env_file below.
+
+services:
+  dashboard:
+    build: .
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    volumes:
+      # Mount the index and eval reports as a named volume so they persist
+      # across container restarts, rather than being rebuilt from scratch
+      # (and re-billed against the Gemini embedding quota) every time.
+      - chroma_data:/app/chroma_storage
+      - ./evals/reports:/app/evals/reports
+    command: streamlit run dashboard.py --server.address=0.0.0.0
+
+volumes:
+  chroma_data:
